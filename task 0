@@ -1,0 +1,467 @@
+1) Swap Two Numbers (Without Third Variable)
+a = int(input())
+b = int(input())
+
+a = a + b
+b = a - b
+a = a - b
+
+print(a, b)
+
+2) Simple Interest
+P = int(input())
+R = int(input())
+T = int(input())
+
+SI = (P * R * T) / 100
+print(SI)
+
+3) Compound Interest
+P = int(input())
+R = float(input())
+T = int(input())
+
+CI = P * ((1 + R/100) ** T) - P
+print(CI)
+
+4) Minutes → Hours & Minutes
+m = int(input())
+
+hours = m // 60
+minutes = m % 60
+
+print(hours, "hours", minutes, "minutes")
+
+5) Days → Years, Weeks, Days
+d = int(input())
+
+years = d // 365
+d = d % 365
+weeks = d // 7
+days = d % 7
+
+print(years, weeks, days)
+
+6) Area & Perimeter
+
+Rectangle
+
+l = int(input())
+b = int(input())
+
+print("Area:", l*b)
+print("Perimeter:", 2*(l+b))
+
+
+Circle
+
+r = int(input())
+pi = 3.14
+
+print("Area:", pi*r*r)
+print("Circumference:", 2*pi*r)
+
+7) Even or Odd
+n = int(input())
+print("Even" if n % 2 == 0 else "Odd")
+
+8) Divisible by 5 and 11
+n = int(input())
+print("Divisible" if n%5==0 and n%11==0 else "Not Divisible")
+
+9) Last Digit
+n = int(input())
+print(abs(n) % 10)
+
+10) Quotient & Remainder
+a = int(input())
+b = int(input())
+
+print("Quotient:", a//b)
+print("Remainder:", a%b)
+
+Section B – Decision Making
+11) Largest of Two
+a = int(input())
+b = int(input())
+print(a if a>b else b)
+
+12) Largest of Three
+a = int(input())
+b = int(input())
+c = int(input())
+
+print(max(a, b, c))
+
+13) Positive / Negative / Zero
+n = int(input())
+if n > 0:
+    print("Positive")
+elif n < 0:
+    print("Negative")
+else:
+    print("Zero")
+
+14) Leap Year
+y = int(input())
+print("Leap Year" if (y%400==0 or (y%4==0 and y%100!=0)) else "Not Leap Year")
+
+15) Vowel or Consonant
+ch = input().lower()
+print("Vowel" if ch in "aeiou" else "Consonant")
+
+16) Alphabet / Digit / Special
+ch = input()
+
+if ch.isalpha():
+    print("Alphabet")
+elif ch.isdigit():
+    print("Digit")
+else:
+    print("Special Character")
+
+17) Grade Based on Marks
+m = int(input())
+
+if m >= 90:
+    print("A")
+elif m >= 75:
+    print("B")
+elif m >= 60:
+    print("C")
+elif m >= 40:
+    print("D")
+else:
+    print("Fail")
+
+18) Electricity Bill (Slab)
+u = int(input())
+bill = 0
+
+if u <= 100:
+    bill = u * 1
+elif u <= 200:
+    bill = 100*1 + (u-100)*2
+else:
+    bill = 100*1 + 100*2 + (u-200)*3
+
+print(bill)
+
+19) ATM Withdrawal
+bal = int(input())
+amt = int(input())
+
+if amt % 100 != 0:
+    print("Invalid Denomination")
+elif amt > bal:
+    print("Insufficient Balance")
+elif bal - amt < 500:
+    print("Minimum balance rule violated")
+else:
+    print("Withdrawal Successful")
+
+20) Profit or Loss
+cp = int(input())
+sp = int(input())
+
+if sp > cp:
+    print("Profit")
+elif sp < cp:
+    print("Loss")
+else:
+    print("No Profit No Loss")
+
+21) Triangle Validity (Angles)
+a = int(input())
+b = int(input())
+c = int(input())
+
+print("Valid" if a+b+c==180 and a>0 and b>0 and c>0 else "Not Valid")
+
+22) Triangle Type (Sides)
+a = int(input())
+b = int(input())
+c = int(input())
+
+if a==b==c:
+    print("Equilateral")
+elif a==b or b==c or a==c:
+    print("Isosceles")
+else:
+    print("Scalene")
+
+23) Quadratic Roots Type
+a = int(input())
+b = int(input())
+c = int(input())
+
+d = b*b - 4*a*c
+
+if d > 0:
+    print("Real & Distinct")
+elif d == 0:
+    print("Real & Equal")
+else:
+    print("Imaginary")
+
+24) Compare (a+b) vs (a*b)
+a = int(input())
+b = int(input())
+
+if a+b > a*b:
+    print("Sum Greater")
+elif a+b < a*b:
+    print("Product Greater")
+else:
+    print("Equal")
+
+Section C – Loops
+25) Sum of First N Natural Numbers
+n = int(input())
+print(n*(n+1)//2)
+
+26) Sum of First N Even Numbers
+n = int(input())
+print(n*(n+1))
+
+27) Sum of First N Odd Numbers
+n = int(input())
+print(n*n)
+
+28) Count Digits
+n = int(input())
+c = 0
+while n != 0:
+    c += 1
+    n //= 10
+print(c)
+
+29) Sum of Digits
+n = int(input())
+s = 0
+while n:
+    s += n % 10
+    n //= 10
+print(s)
+
+30) Product of Digits
+n = int(input())
+p = 1
+while n:
+    p *= n % 10
+    n //= 10
+print(p)
+
+31) Count Even & Odd Digits
+n = int(input())
+e = o = 0
+
+while n:
+    d = n % 10
+    if d % 2 == 0:
+        e += 1
+    else:
+        o += 1
+    n //= 10
+
+print(e, o)
+
+32) Reverse Number
+n = int(input())
+rev = 0
+
+while n:
+    rev = rev*10 + n%10
+    n //= 10
+
+print(rev)
+
+33) Palindrome Check
+n = int(input())
+temp = n
+rev = 0
+
+while n:
+    rev = rev*10 + n%10
+    n //= 10
+
+print("Palindrome" if rev==temp else "Not Palindrome")
+
+34) Armstrong Number
+n = int(input())
+temp = n
+s = 0
+
+while n:
+    d = n % 10
+    s += d**3
+    n //= 10
+
+print("Armstrong" if s==temp else "Not Armstrong")
+
+Section D – Prime / Factors
+35) Prime Check
+n = int(input())
+if n < 2:
+    print("Not Prime")
+else:
+    for i in range(2, n):
+        if n % i == 0:
+            print("Not Prime")
+            break
+    else:
+        print("Prime")
+
+36) Primes Between 1 & N
+n = int(input())
+
+for num in range(2, n+1):
+    for i in range(2, num):
+        if num % i == 0:
+            break
+    else:
+        print(num, end=" ")
+
+37) Factors
+n = int(input())
+for i in range(1, n+1):
+    if n % i == 0:
+        print(i, end=" ")
+
+38) Count Factors
+n = int(input())
+c = 0
+
+for i in range(1, n+1):
+    if n % i == 0:
+        c += 1
+
+print(c)
+
+39) Perfect Number
+n = int(input())
+s = 0
+
+for i in range(1, n):
+    if n % i == 0:
+        s += i
+
+print("Perfect" if s==n else "Not Perfect")
+
+Section E – Series / Patterns
+40) Factorial
+n = int(input())
+f = 1
+for i in range(1, n+1):
+    f *= i
+print(f)
+
+41) Fibonacci Series
+n = int(input())
+a, b = 0, 1
+
+for i in range(n):
+    print(a, end=" ")
+    a, b = b, a+b
+
+42) Multiplication Table
+n = int(input())
+for i in range(1, 11):
+    print(n, "x", i, "=", n*i)
+
+43) LCM
+a = int(input())
+b = int(input())
+
+l = max(a, b)
+while True:
+    if l%a==0 and l%b==0:
+        print(l)
+        break
+    l += 1
+
+44) GCD
+a = int(input())
+b = int(input())
+
+while b != 0:
+    a, b = b, a%b
+
+print(a)
+
+45) Power Without pow()
+a = int(input())
+b = int(input())
+
+res = 1
+for i in range(b):
+    res *= a
+
+print(res)
+
+46) Strong Number
+n = int(input())
+temp = n
+s = 0
+
+while n:
+    d = n % 10
+    f = 1
+    for i in range(1, d+1):
+        f *= i
+    s += f
+    n //= 10
+
+print("Strong" if s==temp else "Not Strong")
+
+47) Harshad Number
+n = int(input())
+temp = n
+s = 0
+
+while n:
+    s += n % 10
+    n //= 10
+
+print("Harshad" if temp % s == 0 else "Not Harshad")
+
+48) Sum of Prime Digits
+n = int(input())
+s = 0
+
+while n:
+    d = n % 10
+    if d in (2,3,5,7):
+        s += d
+    n //= 10
+
+print(s)
+
+Section F – Placement Level
+49) Second Largest Digit (No String)
+n = int(input())
+largest = -1
+second = -1
+
+while n:
+    d = n % 10
+    if d > largest:
+        second = largest
+        largest = d
+    elif d != largest and d > second:
+        second = d
+    n //= 10
+
+print(second)
+
+50) Count Occurrence of Digit
+n = int(input())
+d = int(input())
+c = 0
+
+while n:
+    if n % 10 == d:
+        c += 1
+    n //= 10
+
+print(c)
